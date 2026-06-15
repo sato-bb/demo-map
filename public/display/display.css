@@ -1,0 +1,184 @@
+:root {
+  --bg: #080a10;
+  --panel: #141927;
+  --text: #f6f7fb;
+  --muted: #aeb6ca;
+  --line: #55d6ff;
+  --danger: #ff4f6d;
+  --success: #65f6a8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background: radial-gradient(circle at top, #222c45, var(--bg));
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+.display {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  padding: clamp(24px, 4vw, 56px);
+}
+
+.display__label {
+  margin: 0 0 12px;
+  color: var(--line);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  font-weight: 800;
+}
+
+.display__title {
+  margin: 0;
+  font-size: clamp(36px, 6vw, 80px);
+  line-height: 1;
+}
+
+.stage {
+  position: relative;
+  align-self: center;
+  width: min(1200px, 100%);
+  margin: clamp(24px, 4vw, 48px) auto 0;
+}
+
+.stage__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: clamp(20px, 3vw, 40px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.stage__status {
+  font-size: clamp(40px, 8vw, 120px);
+  line-height: 1;
+  font-weight: 900;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.stage__message {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: clamp(18px, 3vw, 36px);
+  font-weight: 800;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+}
+
+.game-panel {
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  border-radius: 32px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.45);
+}
+
+.maze {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.maze__bg {
+  fill: #151927;
+}
+
+.maze__safe-zone {
+  fill: rgba(244, 201, 93, 0.14);
+  stroke: rgba(244, 201, 93, 0.5);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+.maze__zone-label {
+  fill: rgba(244, 201, 93, 0.85);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+
+.maze__path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 34;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease;
+}
+
+.maze__goal {
+  fill: var(--success);
+}
+
+.maze__text {
+  fill: #11131a;
+  font-size: 22px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.maze-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: white;
+  border: 6px solid #11131a;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+  z-index: 1;
+}
+
+.is-playing .stage__status {
+  color: var(--line);
+}
+
+.is-crash .stage__status,
+.is-crash .stage__message {
+  color: var(--danger);
+}
+
+.is-crash .maze__path {
+  stroke: var(--danger);
+}
+
+.is-clear .stage__status,
+.is-clear .stage__message {
+  color: var(--success);
+}
+
+.is-clear .maze__path {
+  stroke: var(--success);
+}
+
+.is-shaking {
+  animation: shake 0.5s linear both;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-18px, 8px) rotate(-1deg); }
+  20% { transform: translate(16px, -10px) rotate(1deg); }
+  30% { transform: translate(-14px, 12px) rotate(-1.2deg); }
+  40% { transform: translate(18px, -8px) rotate(1deg); }
+  50% { transform: translate(-16px, 10px) rotate(-0.8deg); }
+  60% { transform: translate(12px, -12px) rotate(0.8deg); }
+  70% { transform: translate(-10px, 8px) rotate(-0.6deg); }
+  80% { transform: translate(8px, -6px) rotate(0.5deg); }
+  90% { transform: translate(-5px, 4px) rotate(-0.3deg); }
+}

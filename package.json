@@ -1,0 +1,14 @@
+{
+  "name": "iraira-stick-socket-mvp",
+  "version": "1.0.0",
+  "description": "Iraira stick maze game MVP with controller and display screens using Express and Socket.IO.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "socket.io": "^4.7.5"
+  }
+}

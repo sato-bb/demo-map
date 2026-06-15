@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iraira Stick Controller</title>
+  <link rel="stylesheet" href="/controller/controller.css" />
+</head>
+<body>
+  <main class="controller">
+    <header class="controller__header">
+      <p class="controller__label"></p>
+      <h1 class="controller__title"></h1>
+      <p class="controller__text"></p>
+    </header>
+
+    <section class="control-panel" id="controlPanel" aria-label="操作エリア">
+      <div class="control-panel__safe-zone" id="safeZone"></div>
+      <div class="control-panel__hint" id="controlHint"></div>
+      <div class="control-panel__icon" id="playerIcon" role="img" aria-label="プレイヤー"></div>
+    </section>
+
+    <footer class="controller__footer">
+      <p class="status" id="statusText"></p>
+      <button class="button" id="resetButton" type="button"></button>
+    </footer>
+  </main>
+
+  <svg class="path-source" id="pathSource" aria-hidden="true">
+    <path id="safePath" d="M 100 280 C 125 280, 140 235, 170 205 S 200 165, 235 180 S 265 205, 290 255 S 315 310, 350 295 S 380 275, 415 235 S 445 190, 480 172 S 515 188, 548 235 S 580 285, 615 308 S 648 325, 682 292 S 715 258, 750 235 S 782 248, 815 292 S 845 338, 875 302 S 898 272, 910 280" />
+  </svg>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/controller/controller.js"></script>
+</body>
+</html>
